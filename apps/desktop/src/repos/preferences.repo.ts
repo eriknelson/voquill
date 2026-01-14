@@ -30,6 +30,7 @@ type LocalUserPreferences = {
   secondaryDictationLanguage: Nullable<string>;
   activeDictationLanguage: Nullable<string>;
   preferredMicrophone: Nullable<string>;
+  showOverlayIndicator: boolean;
 };
 
 // Normalize post-processing mode for backwards compatibility
@@ -72,6 +73,7 @@ const fromLocalPreferences = (
     (preferences.activeDictationLanguage as "primary" | "secondary") ??
     "primary",
   preferredMicrophone: preferences.preferredMicrophone ?? null,
+  showOverlayIndicator: preferences.showOverlayIndicator ?? true,
 });
 
 const toLocalPreferences = (
@@ -97,6 +99,7 @@ const toLocalPreferences = (
   secondaryDictationLanguage: preferences.secondaryDictationLanguage ?? null,
   activeDictationLanguage: preferences.activeDictationLanguage ?? "primary",
   preferredMicrophone: preferences.preferredMicrophone ?? null,
+  showOverlayIndicator: preferences.showOverlayIndicator ?? true,
 });
 
 export abstract class BaseUserPreferencesRepo extends BaseRepo {

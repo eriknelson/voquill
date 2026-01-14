@@ -22,6 +22,10 @@ type ToastPayload = {
   toast: Toast;
 };
 
+type ShowOverlayIndicatorPayload = {
+  enabled: boolean;
+};
+
 const DEFAULT_TOAST_DURATION_MS = 3000;
 
 export const UnifiedOverlaySideEffects = () => {
@@ -63,6 +67,15 @@ export const UnifiedOverlaySideEffects = () => {
       }
     });
   });
+
+  useTauriListen<ShowOverlayIndicatorPayload>(
+    "show_overlay_indicator",
+    (payload) => {
+      produceAppState((draft) => {
+        draft.settings.showOverlayIndicator = payload.enabled;
+      });
+    },
+  );
 
   useEffect(() => {
     let unlisten: UnlistenFn | null = null;

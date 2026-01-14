@@ -47,4 +47,7 @@ export const applyAiPreferences = (
     preferences.secondaryDictationLanguage ?? null;
   draft.settings.languageSwitch.activeLanguage =
     preferences.activeDictationLanguage ?? "primary";
+
+  draft.settings.showOverlayIndicator =
+    preferences.showOverlayIndicator ?? true;
 };

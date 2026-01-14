@@ -31,6 +31,9 @@ export const UnifiedOverlayRoot = () => {
   const overlayPhase = useAppStore((state) => state.overlayPhase);
   const agentPhase = useAppStore((state) => state.agent.overlayPhase);
   const currentToast = useAppStore((state) => state.currentToast);
+  const showOverlayIndicator = useAppStore(
+    (state) => state.settings.showOverlayIndicator,
+  );
 
   const toastRef = useRef<HTMLDivElement>(null);
   const agentRef = useRef<HTMLDivElement>(null);
@@ -39,7 +42,8 @@ export const UnifiedOverlayRoot = () => {
   const isAgentActive = agentPhase !== "idle";
   const isToastActive = currentToast !== null;
 
-  const isAnyActive = isWaveformActive || isAgentActive || isToastActive;
+  const isAnyActive =
+    showOverlayIndicator && (isWaveformActive || isAgentActive || isToastActive);
 
   useUnifiedClickThrough({
     contentRefs: [toastRef, agentRef],

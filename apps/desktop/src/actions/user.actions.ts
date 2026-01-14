@@ -1,4 +1,5 @@
 import { Nullable, User, UserPreferences } from "@repo/types";
+import { emitTo } from "@tauri-apps/api/event";
 import { getUserPreferencesRepo, getUserRepo } from "../repos";
 import { CloudUserRepo } from "../repos/user.repo";
 import { getAppState, produceAppState } from "../store";
@@ -71,6 +72,7 @@ export const createDefaultPreferences = (): UserPreferences => ({
   secondaryDictationLanguage: null,
   activeDictationLanguage: "primary",
   preferredMicrophone: null,
+  showOverlayIndicator: true,
 });
 
 const updateUserPreferences = async (
@@ -484,4 +486,24 @@ export const markFeatureSeen = async (feature: string): Promise<void> => {
   await updateUserPreferences((preferences) => {
     preferences.lastSeenFeature = feature;
   }, "Failed to save feature seen status. Please try again.");
+};
+
+export const setShowOverlayIndicator = async (
+  enabled: boolean,
+): Promise<void> => {
+  produceAppState((draft) => {
+    draft.settings.showOverlayIndicator = enabled;
+  });
+
+  await emitTo("unified-overlay", "show_overlay_indicator", { enabled });
+
+  await updateUserPreferences((preferences) => {
+    preferences.showOverlayIndicator = enabled;
+  }, "Failed to save overlay indicator preference. Please try again.");
+};
+
+export const syncOverlayIndicatorToOverlay = async (): Promise<void> => {
+  const state = getAppState();
+  const enabled = state.settings.showOverlayIndicator;
+  await emitTo("unified-overlay", "show_overlay_indicator", { enabled });
 };

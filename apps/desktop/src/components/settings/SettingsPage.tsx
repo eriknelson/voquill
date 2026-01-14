@@ -15,6 +15,7 @@ import {
   PrivacyTipOutlined,
   RocketLaunchOutlined,
   SwapHorizOutlined,
+  VisibilityOutlined,
   VolumeUpOutlined,
   WarningAmberOutlined,
 } from "@mui/icons-material";
@@ -40,6 +41,7 @@ import { loadTones } from "../../actions/tone.actions";
 import {
   setPreferredLanguage,
   setSecondaryDictationLanguage,
+  setShowOverlayIndicator,
 } from "../../actions/user.actions";
 import { getAuthRepo } from "../../repos";
 import { produceAppState, useAppStore } from "../../store";
@@ -69,6 +71,9 @@ export default function SettingsPage() {
     state.settings.autoLaunchStatus,
   ]);
   const autoLaunchLoading = autoLaunchStatus === "loading";
+  const showOverlayIndicator = useAppStore(
+    (state) => state.settings.showOverlayIndicator,
+  );
   const intl = useIntl();
 
   const dictationLanguage = useAppStore((state) => {
@@ -170,6 +175,13 @@ export default function SettingsPage() {
     void setAutoLaunchEnabled(enabled);
   };
 
+  const handleToggleShowOverlayIndicator = (
+    event: ChangeEvent<HTMLInputElement>,
+  ) => {
+    const enabled = event.target.checked;
+    void setShowOverlayIndicator(enabled);
+  };
+
   const handleManageSubscription = async () => {
     setManageSubscriptionLoading(true);
     try {
@@ -201,6 +213,18 @@ export default function SettingsPage() {
             checked={autoLaunchEnabled}
             disabled={autoLaunchLoading}
             onChange={handleToggleAutoLaunch}
+          />
+        }
+      />
+      <ListTile
+        title={<FormattedMessage defaultMessage="Show overlay indicator" />}
+        leading={<VisibilityOutlined />}
+        disableRipple={true}
+        trailing={
+          <Switch
+            edge="end"
+            checked={showOverlayIndicator}
+            onChange={handleToggleShowOverlayIndicator}
           />
         }
       />

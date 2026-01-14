@@ -1,5 +1,9 @@
 use serde::{Deserialize, Serialize};
 
+fn default_true() -> bool {
+    true
+}
+
 #[derive(Clone, Debug, Deserialize, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct UserPreferences {
@@ -44,4 +48,6 @@ pub struct UserPreferences {
     pub active_dictation_language: Option<String>,
     #[serde(default)]
     pub preferred_microphone: Option<String>,
+    #[serde(default = "default_true")]
+    pub show_overlay_indicator: bool,
 }

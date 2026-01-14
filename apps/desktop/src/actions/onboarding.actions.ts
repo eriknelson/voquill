@@ -151,6 +151,7 @@ export const submitOnboarding = async () => {
       secondaryDictationLanguage: null,
       activeDictationLanguage: "primary",
       preferredMicrophone: normalizedMicrophone,
+      showOverlayIndicator: true,
     };
 
     const [savedUser, savedPreferences] = await Promise.all([

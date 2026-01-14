@@ -7,6 +7,7 @@ import { showErrorSnackbar, showSnackbar } from "../../actions/app.actions";
 import {
   migrateLocalUserToCloud,
   refreshCurrentUser,
+  syncOverlayIndicatorToOverlay,
 } from "../../actions/user.actions";
 import { useAsyncEffect } from "../../hooks/async.hooks";
 import { useIntervalAsync, useKeyDownHandler } from "../../hooks/helper.hooks";
@@ -134,6 +135,7 @@ export const AppSideEffects = () => {
   useAsyncEffect(async () => {
     if (authReady) {
       await refreshCurrentUser();
+      await syncOverlayIndicatorToOverlay();
       setInitReady(true);
     }
   }, [authReady]);
